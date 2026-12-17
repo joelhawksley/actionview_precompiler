@@ -28,6 +28,8 @@ Without the initialization, local vars look the same as method calls, so we need
 
 We determine the locals passed to each template by parsing all templates looking for render calls and extracting the local keys passed to that.
 
+On Rails 7.1 and later, templates that declare strict locals are precompiled once, even when no render call is found.
+
 Right now this assumes every template with the same `virtual_path` takes the same locals (there may be smarter options, we just aren't doing them).
 A curse/blessing/actually still a curse of this approach is that mis-predicting render calls doesn't cause any issues, it just wastes RAM.
 
